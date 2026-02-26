@@ -1,4 +1,4 @@
-# GlowBlog - Premium Content Platform
+# BlissBlog - Premium Content Platform
 
 GlowBlog is a full-featured, extraordinary blog management system built with Node.js, Express, and MongoDB. It features a stunning glassmorphism UI, robust authentication, and role-based access control.
 
