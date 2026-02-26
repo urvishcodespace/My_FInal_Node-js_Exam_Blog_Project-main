@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= article.title %> - GlowBlog
+    </title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <%- include('partials/navbar') %>
+
+        <div class="container" style="padding-top: 150px; padding-bottom: 100px; max-width: 900px; margin: 0 auto;">
+            <div class="animate-fade">
+                <!-- Article Header -->
+                <div style="text-align: center; margin-bottom: 40px;">
+                    <span class="article-badge" style="margin-bottom: 20px;">
+                        <%= article.category || 'General' %>
+                    </span>
+                    <h1
+                        style="font-size: 50px; font-weight: 900; line-height: 1.1; margin-bottom: 30px; letter-spacing: -2px;">
+                        <%= article.title %>
+                    </h1>
+
+                    <div
+                        style="display: flex; align-items: center; justify-content: center; gap: 15px; background: rgba(255,255,255,0.03); padding: 15px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05); display: inline-flex;">
+                        <div
+                            style="width: 45px; height: 45px; background: #6366f1; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 800; color: white;">
+                            <%= article.author.username.charAt(0).toUpperCase() %>
+                        </div>
+                        <div style="text-align: left;">
+                            <p style="font-weight: 700; color: white; border-bottom: none;">@<%= article.author.username
+                                    %>
+                            </p>
+                            <p style="font-size: 13px; color: #94a3b8; font-weight: 400;">
+                                <%= article.createdAt.toDateString() %>
+                            </p>
+                        </div>
+                    </div>
+
+                    <% if (user && (article.author._id.toString()===user._id.toString() || user.role==='admin' )) { %>
+                        <div style="margin-top: 20px; display: flex; justify-content: center; gap: 15px;">
+                            <a href="/articles/edit/<%= article._id %>" class="btn-premium"
+                                style="padding: 10px 20px; font-size: 14px; background: var(--primary);">Edit Post</a>
+                            <form action="/articles/delete/<%= article._id %>" method="POST"
+                                onsubmit="return confirm('Delete this article?')">
+                                <button type="submit" class="btn-premium"
+                                    style="padding: 10px 20px; font-size: 14px; background: var(--accent);">Delete
+                                    Post</button>
+                            </form>
+                        </div>
+                        <% } %>
+                </div>
+
+                <!-- Article Image -->
+                <div
+                    style="width: 100%; height: 500px; border-radius: 40px; overflow: hidden; margin-bottom: 60px; box-shadow: var(--card-shadow); border: 1px solid var(--glass-border);">
+                    <img src="<%= article.imageUrl || 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=1000' %>"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+
+                <!-- Article Content -->
+                <div
+                    style="font-size: 18px; line-height: 1.8; color: #cbd5e1; white-space: pre-wrap; margin-bottom: 80px;">
+                    <%= article.content %>
+                </div>
+
+                <!-- Comments Section -->
+                <div style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 60px;">
+                    <h2 style="font-size: 32px; font-weight: 800; margin-bottom: 40px; letter-spacing: -1px;">Comments
+                    </h2>
+
+                    <% if (user) { %>
+                        <form action="/articles/comment" method="POST"
+                            style="margin-bottom: 60px; background: rgba(30, 41, 59, 0.4); padding: 30px; border-radius: 24px; border: 1px solid var(--glass-border);">
+                            <input type="hidden" name="articleId" value="<%= article._id %>">
+                            <label
+                                style="display: block; font-size: 14px; font-weight: 700; color: #94a3b8; text-transform: uppercase; margin-bottom: 15px; letter-spacing: 1px;">Join
+                                the discussion</label>
+                            <textarea name="content" class="input-style" style="min-height: 120px; margin-bottom: 20px;"
+                                placeholder="Share your thoughts on this story..." required></textarea>
+                            <button type="submit" class="btn-premium">Post Comment</button>
+                        </form>
+                        <% } else { %>
+                            <div
+                                style="background: rgba(255,255,255,0.02); padding: 30px; border-radius: 20px; text-align: center; border: 1px dashed var(--glass-border); margin-bottom: 40px;">
+                                <p style="color: #94a3b8;">Please <a href="/auth/login"
+                                        style="color: #6366f1; font-weight: 700; text-decoration: none;">Log In</a> to
+                                    leave a comment.</p>
+                            </div>
+                            <% } %>
+
+                                <div style="display: flex; flex-direction: column; gap: 30px;">
+                                    <% if (comments && comments.length> 0) { %>
+                                        <% comments.forEach(comment=> { %>
+                                            <div
+                                                style="display: flex; gap: 20px; background: rgba(255,255,255,0.02); padding: 25px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.03);">
+                                                <div
+                                                    style="width: 40px; height: 40px; background: #94a3b8; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; color: white;">
+                                                    <%= comment.author.username.charAt(0).toUpperCase() %>
+                                                </div>
+                                                <div style="flex: 1;">
+                                                    <div
+                                                        style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                                        <span style="font-weight: 700; color: white;">@<%=
+                                                                comment.author.username %></span>
+                                                        <span style="font-size: 12px; color: #64748b;">
+                                                            <%= comment.createdAt.toLocaleDateString() %>
+                                                        </span>
+                                                    </div>
+                                                    <p style="color: #94a3b8; line-height: 1.6;">
+                                                        <%= comment.content %>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <% }); %>
+                                                <% } else { %>
+                                                    <p style="text-align: center; color: #475569; font-style: italic;">
+                                                        No comments yet. Be the first to start the conversation!</p>
+                                                    <% } %>
+                                </div>
+                </div>
+            </div>
+        </div>
+</body>
+
+</html>

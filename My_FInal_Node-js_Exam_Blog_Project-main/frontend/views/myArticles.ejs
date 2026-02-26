@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - GlowBlog</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <%- include('partials/navbar') %>
+
+        <div class="container" style="padding-top: 150px; padding-bottom: 100px;">
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 50px; padding: 0 20px;">
+                <div>
+                    <h1
+                        style="font-size: 45px; font-weight: 900; background: linear-gradient(to right, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -2px;">
+                        Your Dashboard</h1>
+                    <p style="color: #94a3b8; font-size: 18px; margin-top: 5px;">Manage and edit all the articles you
+                        have written.</p>
+                </div>
+                <a href="/articles/new" class="btn-premium">Create New Post</a>
+            </div>
+
+            <div class="article-grid">
+                <% if (articles && articles.length> 0) { %>
+                    <% articles.forEach((article, index)=> { %>
+                        <div class="animate-fade" style="animation-delay: <%= index * 0.1 %>s">
+                            <%- include('partials/articleItem', { article, showActions: true }) %>
+                        </div>
+                        <% }); %>
+                            <% } else { %>
+                                <div
+                                    style="text-align: center; grid-column: 1/-1; padding: 100px; background: rgba(255,255,255,0.02); border-radius: 30px; border: 1px dashed rgba(255,255,255,0.1);">
+                                    <i class="fas fa-folder-open"
+                                        style="font-size: 50px; color: #94a3b8; margin-bottom: 25px;"></i>
+                                    <h3 style="font-size: 28px; font-weight: 800;">No articles written</h3>
+                                    <p style="color: #94a3b8; margin-top: 10px;">You haven't shared any articles yet.
+                                        Why not start today?</p>
+                                    <a href="/articles/new" class="btn-premium"
+                                        style="display: inline-block; margin-top: 30px;">Write Your First Article</a>
+                                </div>
+                                <% } %>
+            </div>
+        </div>
+</body>
+
+</html>

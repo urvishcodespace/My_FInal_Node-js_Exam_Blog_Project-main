@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join the Community - Glow</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <%- include('partials/navbar') %>
+
+        <div class="animate-fade">
+            <div class="glass-form-card">
+                <h1 style="font-size: 32px; font-weight: 800; text-align: center; margin-bottom: 8px;">Create Account
+                </h1>
+                <p style="text-align: center; color: var(--text-muted); margin-bottom: 40px;">Join thousands of thinkers
+                    today.</p>
+
+                <form action="/auth/register" method="POST">
+                    <div style="margin-bottom: 24px;">
+                        <label style="font-size: 14px; font-weight: 600; color: var(--text-muted);">Choose a
+                            Username</label>
+                        <input type="text" name="username" class="input-style" placeholder="vibe_creator" required>
+                    </div>
+
+                    <div style="margin-bottom: 24px;">
+                        <label style="font-size: 14px; font-weight: 600; color: var(--text-muted);">Secure
+                            Password</label>
+                        <input type="password" name="password" class="input-style" placeholder="••••••••" required>
+                    </div>
+
+                    <div style="margin-bottom: 40px;">
+                        <label style="font-size: 14px; font-weight: 600; color: var(--text-muted);">Account Type</label>
+                        <select name="role" class="input-style" style="cursor: pointer;">
+                            <option value="user">Visionary (User)</option>
+                            <option value="admin">Curator (Admin)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-premium"
+                        style="width: 100%; padding: 18px; font-size: 16px; border-radius: 18px;">
+                        Begin Your Journey
+                    </button>
+                </form>
+
+                <p style="text-align: center; margin-top: 30px; font-size: 14px; color: var(--text-muted);">
+                    Already registered? <a href="/auth/login"
+                        style="color: var(--primary); text-decoration: none; font-weight: 700;">Sign In</a>
+                </p>
+            </div>
+        </div>
+</body>
+
+</html>

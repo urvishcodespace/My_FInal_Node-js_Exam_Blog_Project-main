@@ -1,0 +1,62 @@
+<div class="article-card">
+    <a href="/articles/<%= article._id %>" style="text-decoration: none; color: inherit;">
+        <div class="article-img-container">
+            <img src="<%= article.imageUrl || 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=1000' %>"
+                alt="<%= article.title %>" class="article-img">
+            <div style="position: absolute; top: 20px; right: 20px;">
+                <span class="article-badge"
+                    style="background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(10px); color: white;">
+                    <%= article.category || 'General' %>
+                </span>
+            </div>
+        </div>
+        <div class="article-content">
+            <h2 class="article-title">
+                <%= article.title %>
+            </h2>
+            <p class="article-excerpt">
+                <%= article.content.substring(0, 110) %>...
+            </p>
+        </div>
+    </a>
+    <div class="article-content" style="padding-top: 0;">
+
+        <div
+            style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--glass-border); padding-top: 20px; margin-top: 10px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <div
+                    style="width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(45deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; color: white;">
+                    <%= article.author ? article.author.username.charAt(0).toUpperCase() : 'A' %>
+                </div>
+                <div style="display: flex; flex-direction: column;">
+                    <span style="font-size: 14px; font-weight: 700; color: var(--text-white);">@<%= article.author ?
+                            article.author.username : 'Anonymous' %></span>
+                    <span style="font-size: 11px; color: var(--text-muted);">
+                        <%= article.createdAt.toLocaleDateString('en-US', { month: 'short' , day: 'numeric' ,
+                            year: 'numeric' }) %>
+                    </span>
+                </div>
+            </div>
+
+            <% if (locals.showActions && user && article.author && (article.author._id.toString()===user._id.toString()
+                || user.role==='admin' )) { %>
+                <div style="display: flex; gap: 12px;">
+                    <a href="/articles/edit/<%= article._id %>"
+                        style="color: var(--primary); text-decoration: none; font-size: 18px;" title="Edit">
+                        <i class="fas fa-edit"></i>
+                    </a>
+                    <form action="/articles/delete/<%= article._id %>" method="POST" style="display: inline;"
+                        onsubmit="return confirm('Delete this article?')">
+                        <button type="submit"
+                            style="background: none; border: none; color: var(--accent); cursor: pointer; font-size: 18px;"
+                            title="Delete">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </form>
+                </div>
+                <% } else { %>
+                    <i class="fas fa-arrow-right" style="color: var(--text-muted); font-size: 14px;"></i>
+                    <% } %>
+        </div>
+    </div>
+</div>

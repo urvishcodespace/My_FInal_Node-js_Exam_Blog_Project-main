@@ -1,0 +1,45 @@
+<nav>
+    <div class="nav-container">
+        <a href="/" class="nav-logo">
+            <div
+                style="width: 40px; height: 40px; background: linear-gradient(135deg, #6366f1, #a855f7); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 900; color: white; font-size: 20px; box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);">
+                B</div>
+            GLOW<span style="color: #6366f1; font-weight: 300;">BLOG</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="/articles">Browse</a>
+            <% if (user) { %>
+                <a href="/articles/my">My Articles</a>
+                <a href="/articles/new">New Post</a>
+                <% } %>
+        </div>
+
+        <div class="nav-auth">
+            <% if (user) { %>
+                <div
+                    style="display: flex; align-items: center; gap: 15px; background: rgba(255, 255, 255, 0.05); padding: 5px 15px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.1);">
+                    <div
+                        style="width: 32px; height: 32px; background: #6366f1; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; color: white; font-size: 14px;">
+                        <%= user.username.charAt(0).toUpperCase() %>
+                    </div>
+                    <div style="display: flex; flex-direction: column;">
+                        <span style="font-size: 13px; font-weight: 700; color: white;">
+                            <%= user.username %>
+                        </span>
+                        <span style="font-size: 10px; color: #94a3b8; text-transform: uppercase;">
+                            <%= user.role %>
+                        </span>
+                    </div>
+                    <div style="width: 1px; height: 20px; background: rgba(255,255,255,0.1); margin: 0 5px;"></div>
+                    <a href="/auth/logout"
+                        style="color: #f43f5e; text-decoration: none; font-size: 12px; font-weight: 800; text-transform: uppercase;">Logout</a>
+                </div>
+                <% } else { %>
+                    <a href="/auth/login"
+                        style="color: white; text-decoration: none; font-weight: 600; font-size: 14px;">Log In</a>
+                    <a href="/auth/register" class="btn-premium">Sign Up</a>
+                    <% } %>
+        </div>
+    </div>
+</nav>

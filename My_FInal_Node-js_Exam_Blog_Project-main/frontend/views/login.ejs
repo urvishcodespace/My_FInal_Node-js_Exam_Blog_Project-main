@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Back - Glow</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <%- include('partials/navbar') %>
+
+        <div class="animate-fade">
+            <div class="glass-form-card" style="max-width: 500px;">
+                <div
+                    style="width: 60px; height: 60px; background: var(--glass); border: 1px solid var(--glass-border); border-radius: 20px; margin: 0 auto 30px; display: flex; align-items: center; justify-content: center;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                </div>
+                <h1 style="font-size: 32px; font-weight: 800; text-align: center; margin-bottom: 8px;">Welcome Back</h1>
+                <p style="text-align: center; color: var(--text-muted); margin-bottom: 40px;">Continue your creative
+                    flow.</p>
+
+                <form action="/auth/login" method="POST">
+                    <div style="margin-bottom: 24px;">
+                        <label style="font-size: 14px; font-weight: 600; color: var(--text-muted);">Username</label>
+                        <input type="text" name="username" class="input-style" placeholder="vibe_creator" required>
+                    </div>
+
+                    <div style="margin-bottom: 30px;">
+                        <label style="font-size: 14px; font-weight: 600; color: var(--text-muted);">Password</label>
+                        <input type="password" name="password" class="input-style" placeholder="••••••••" required>
+                    </div>
+
+                    <button type="submit" class="btn-premium"
+                        style="width: 100%; padding: 18px; font-size: 16px; border-radius: 18px;">
+                        Sign In to Glow
+                    </button>
+                </form>
+
+                <p style="text-align: center; margin-top: 30px; font-size: 14px; color: var(--text-muted);">
+                    New here? <a href="/auth/register"
+                        style="color: var(--primary); text-decoration: none; font-weight: 700;">Join for free</a>
+                </p>
+            </div>
+        </div>
+</body>
+
+</html>

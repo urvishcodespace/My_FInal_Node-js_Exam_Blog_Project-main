@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowBlog - Discover Amazing Articles</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <%- include('partials/navbar') %>
+
+        <section class="hero animate-fade">
+            <h1>Share Your <span style="color: #6366f1;">Ideas</span></h1>
+            <p>Welcome to GlowBlog. A simple, beautiful place to read and write articles about things that matter to
+                you.</p>
+            <% if (!user) { %>
+                <div style="display: flex; gap: 20px; justify-content: center;">
+                    <a href="/auth/register" class="btn-premium">Create Account</a>
+                    <a href="/auth/login"
+                        style="padding: 12px 28px; color: white; text-decoration: none; font-weight: 700; background: rgba(255,255,255,0.05); border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);">Log
+                        In →</a>
+                </div>
+                <% } %>
+        </section>
+
+        <div class="container" style="max-width: 1400px; margin: 0 auto; padding-bottom: 100px;">
+            <div class="article-grid">
+                <% if (articles && articles.length> 0) { %>
+                    <% articles.forEach((article, index)=> { %>
+                        <div class="animate-fade" style="animation-delay: <%= index * 0.1 %>s">
+                            <%- include('partials/articleItem', { article, showActions: false }) %>
+                        </div>
+                        <% }); %>
+                            <% } else { %>
+                                <div
+                                    style="text-align: center; grid-column: 1/-1; padding: 100px; background: rgba(255,255,255,0.02); border-radius: 30px; border: 1px dashed rgba(255,255,255,0.1);">
+                                    <i class="fas fa-newspaper"
+                                        style="font-size: 50px; color: #94a3b8; margin-bottom: 25px;"></i>
+                                    <h3 style="font-size: 28px; font-weight: 800;">No articles yet</h3>
+                                    <p style="color: #94a3b8; margin-top: 10px;">Be the first person to publish a post
+                                        on this blog!</p>
+                                    <a href="/articles/new" class="btn-premium"
+                                        style="display: inline-block; margin-top: 30px;">Start Blogging</a>
+                                </div>
+                                <% } %>
+            </div>
+        </div>
+</body>
+
+</html>
